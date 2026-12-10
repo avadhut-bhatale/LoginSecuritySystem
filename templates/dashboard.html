@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard - Login Security System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="header-bar">
+            <h2>Welcome, {{ username }}</h2>
+            <div>
+                {% if role == 'admin' %}
+                    <a href="{{ url_for('admin') }}" class="btn-secondary">Admin Panel</a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="status-box">
+            <strong>Login Status:</strong> <span class="badge-secure">Secure</span>
+        </div>
+
+        <h3>Recent Activity</h3>
+        <ul class="activity-list">
+            {% for log in logs %}
+                <li>
+                    <strong>{{ log.action }}</strong> ({{ log.status }}) 
+                    — IP: {{ log.ip_address }} 
+                    — <span>{{ log.created_at }}</span>
+                </li>
+            {% else %}
+                <li>No recent activity found.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

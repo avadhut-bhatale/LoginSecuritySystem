@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Security Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="header-bar">
+            <h2>Admin Security Dashboard</h2>
+            <div>
+                <a href="{{ url_for('dashboard') }}" class="btn-secondary">User Dashboard</a>
+                <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h4>Total Users</h4>
+                <p>{{ total_users }}</p>
+            </div>
+            <div class="stat-card warning">
+                <h4>Failed Login Attempts</h4>
+                <p>{{ failed_attempts }}</p>
+            </div>
+            <div class="stat-card danger">
+                <h4>Locked Accounts</h4>
+                <p>{{ locked_accounts }}</p>
+            </div>
+        </div>
+
+        <h3>Recent Security Logs</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Action</th>
+                    <th>Status</th>
+                    <th>IP Address</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in security_logs %}
+                <tr>
+                    <td>{{ log.id }}</td>
+                    <td>{{ log.username }}</td>
+                    <td>{{ log.action }}</td>
+                    <td class="status-{{ log.status | lower }}">{{ log.status }}</td>
+                    <td>{{ log.ip_address }}</td>
+                    <td>{{ log.created_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
